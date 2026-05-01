@@ -1,0 +1,58 @@
+2026-03-13 15:50:04,823 - __main__ - INFO - ============================================================
+2026-03-13 15:50:04,823 - __main__ - INFO - BERT MODEL TRAINING
+2026-03-13 15:50:04,823 - __main__ - INFO - ============================================================
+2026-03-13 15:50:04,823 - __main__ - INFO - 
+1. Loading data...
+2026-03-13 15:50:04,823 - src.data_loader - INFO - Loading data from data/labeled_reviews_merged_with_apple.xlsx
+2026-03-13 15:50:06,641 - src.data_loader - INFO - Loaded 6001 rows with columns: ['source', 'app_id', 'review_id', 'at', 'score', 'thumbs_up_count', 'review_created_version', 'reply_content', 'replied_at', 'content', 'informative', 'uid_original', 'uid']
+2026-03-13 15:50:06,685 - __main__ - INFO - Dataset statistics: {'total_rows': 6001, 'labeled_rows': 792, 'unlabeled_rows': 5209, 'informative_count': 199, 'not_informative_count': 593, 'positive_rate': 0.25126262626262624}
+2026-03-13 15:50:06,687 - __main__ - INFO - 
+2. Preprocessing...
+2026-03-13 15:50:06,687 - src.preprocessing - INFO - Preprocessing 6001 rows...
+2026-03-13 15:50:06,693 - src.preprocessing - INFO - Removed 232 rows with empty content
+2026-03-13 15:50:06,739 - src.preprocessing - INFO - Preprocessing complete. 5769 rows remaining.
+2026-03-13 15:50:06,742 - src.data_loader - INFO - Labeled rows: 792, Unlabeled rows: 4977
+2026-03-13 15:50:06,742 - src.data_loader - INFO - Class distribution: {0: 593, 1: 199}
+2026-03-13 15:50:06,742 - __main__ - INFO - 
+3. Creating train/val/test splits...
+2026-03-13 15:50:06,742 - src.utils - INFO - Using stratified random splitting
+2026-03-13 15:50:06,747 - src.utils - INFO - Split sizes - Train: 632, Val: 80, Test: 80
+2026-03-13 15:50:06,747 - __main__ - INFO - 
+4. Initializing BERT model...
+2026-03-13 15:50:06,747 - __main__ - INFO - Config: BERTConfig(model_name='distilbert-base-uncased', max_length=128, batch_size=16, learning_rate=2e-05, num_epochs=4, warmup_steps=0, use_class_weights=True, device='cpu')
+2026-03-13 15:50:06,747 - __main__ - INFO - 
+5. Training BERT model...
+2026-03-13 15:50:06,747 - src.bert_model - INFO - Using device: cpu
+2026-03-13 15:50:07,118 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/distilbert-base-uncased/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-03-13 15:50:07,149 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/distilbert-base-uncased/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-03-13 15:50:07,191 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/distilbert/distilbert-base-uncased/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-03-13 15:50:07,214 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/distilbert-base-uncased/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-03-13 15:50:07,238 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/distilbert/distilbert-base-uncased/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-03-13 15:50:07,396 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/distilbert-base-uncased/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-03-13 15:50:07,453 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/distilbert-base-uncased/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-03-13 15:50:07,531 - src.bert_model - INFO - Preparing data loaders...
+2026-03-13 15:50:07,533 - src.bert_model - INFO - Using class weights: [0.00211416 0.00628931]
+2026-03-13 15:50:07,533 - src.bert_model - INFO - Starting training for 4 epochs...
+2026-03-13 15:52:08,563 - src.bert_model - INFO - Epoch 1: Train Loss=0.0024, Val Loss=0.0024, Val F1=0.4571, Val PR-AUC=0.6452
+2026-03-13 15:52:08,563 - src.bert_model - INFO - New best model! Metric: 0.6452
+2026-03-13 15:54:08,658 - src.bert_model - INFO - Epoch 2: Train Loss=0.0014, Val Loss=0.0015, Val F1=0.6316, Val PR-AUC=0.7444
+2026-03-13 15:54:08,658 - src.bert_model - INFO - New best model! Metric: 0.7444
+2026-03-13 15:56:19,390 - src.bert_model - INFO - Epoch 3: Train Loss=0.0010, Val Loss=0.0019, Val F1=0.6383, Val PR-AUC=0.7135
+2026-03-13 15:58:23,475 - src.bert_model - INFO - Epoch 4: Train Loss=0.0008, Val Loss=0.0018, Val F1=0.6383, Val PR-AUC=0.7417
+2026-03-13 15:58:23,509 - __main__ - INFO - 
+6. Evaluating on test set...
+2026-03-13 15:58:30,419 - __main__ - INFO - 
+7. Tuning threshold for target recall=0.85...
+2026-03-13 15:58:34,179 - src.utils - INFO - Tuned threshold: 0.080 -> P=0.315, R=0.850, F1=0.459
+2026-03-13 15:58:34,182 - __main__ - INFO - 
+8. Saving model...
+2026-03-13 15:58:34,437 - src.bert_model - INFO - Model saved to outputs/model_bert_with_apple_e4
+2026-03-13 15:58:34,439 - src.utils - INFO - Metrics saved to outputs/model_bert_with_apple_e4\metrics.json
+2026-03-13 15:58:34,440 - __main__ - INFO - 
+============================================================
+2026-03-13 15:58:34,440 - __main__ - INFO - BERT TRAINING COMPLETE
+2026-03-13 15:58:34,440 - __main__ - INFO - ============================================================
+2026-03-13 15:58:34,440 - __main__ - INFO - Model saved to: outputs/model_bert_with_apple_e4
+2026-03-13 15:58:34,440 - __main__ - INFO - Metrics saved to: outputs/model_bert_with_apple_e4\metrics.json
+2026-03-13 15:58:34,440 - __main__ - INFO - Tuned threshold: 0.0802
+2026-03-13 15:58:34,440 - __main__ - INFO - Training log: outputs/model_bert_with_apple_e4\training_log.txt

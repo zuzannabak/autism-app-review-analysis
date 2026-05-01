@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Data — not committed (too large / may contain user data)
+data/*.csv
+data/*.xlsx
+data/*.json
+data/*.parquet
+!data/.gitkeep
+
+# Model weights (large binary files)
+outputs/model_bert*/pytorch_model.bin
+outputs/model_bert*/model.safetensors
+outputs/model_bert*/*.pkl
+*.pkl
+
+# Embeddings (large)
+*.npy
+
+# Predictions (large CSVs)
+outputs/predictions/
+outputs/predictions_with_apple/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Env
+.env
+*.env

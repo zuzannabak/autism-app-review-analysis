@@ -1,0 +1,93 @@
+{
+  "dataset_stats": {
+    "total_rows": 5639,
+    "labeled_rows": 492,
+    "unlabeled_rows": 5147,
+    "informative_count": 86,
+    "not_informative_count": 406,
+    "positive_rate": 0.17479674796747968
+  },
+  "split_sizes": {
+    "train": 392,
+    "val": 50,
+    "test": 50
+  },
+  "models": {
+    "logreg": {
+      "validation": {
+        "precision_0": 0.9230769230769231,
+        "recall_0": 0.8780487804878049,
+        "f1_0": 0.9,
+        "precision_1": 0.5454545454545454,
+        "recall_1": 0.6666666666666666,
+        "f1_1": 0.6,
+        "support_0": 41,
+        "support_1": 9,
+        "confusion_matrix": {
+          "tn": 36,
+          "fp": 5,
+          "fn": 3,
+          "tp": 6
+        },
+        "accuracy": 0.84,
+        "pr_auc": 0.5643721147344336
+      },
+      "test": {
+        "precision_0": 0.9705882352941176,
+        "recall_0": 0.8048780487804879,
+        "f1_0": 0.88,
+        "precision_1": 0.5,
+        "recall_1": 0.8888888888888888,
+        "f1_1": 0.64,
+        "support_0": 41,
+        "support_1": 9,
+        "confusion_matrix": {
+          "tn": 33,
+          "fp": 8,
+          "fn": 1,
+          "tp": 8
+        },
+        "accuracy": 0.82,
+        "pr_auc": 0.49376739515628404
+      }
+    },
+    "svm": {
+      "validation": {
+        "precision_0": 0.9024390243902439,
+        "recall_0": 0.9024390243902439,
+        "f1_0": 0.9024390243902439,
+        "precision_1": 0.5555555555555556,
+        "recall_1": 0.5555555555555556,
+        "f1_1": 0.5555555555555556,
+        "support_0": 41,
+        "support_1": 9,
+        "confusion_matrix": {
+          "tn": 37,
+          "fp": 4,
+          "fn": 4,
+          "tp": 5
+        },
+        "accuracy": 0.84,
+        "pr_auc": 0.3888642804277479
+      },
+      "test": {
+        "precision_0": 0.9210526315789473,
+        "recall_0": 0.8536585365853658,
+        "f1_0": 0.8860759493670886,
+        "precision_1": 0.5,
+        "recall_1": 0.6666666666666666,
+        "f1_1": 0.5714285714285714,
+        "support_0": 41,
+        "support_1": 9,
+        "confusion_matrix": {
+          "tn": 35,
+          "fp": 6,
+          "fn": 3,
+          "tp": 6
+        },
+        "accuracy": 0.82,
+        "pr_auc": 0.607812088366606
+      }
+    }
+  }
+}

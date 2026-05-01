@@ -1,0 +1,181 @@
+CLUSTER REPORT — sentence embedding k-means
+k=11  |  n_reviews=970
+========================================================================
+
+YOUR CODEBOOK V2 THEMES FOR REFERENCE:
+  T1  Model Pronunciation & Audio Quality
+  T2  Visual Representation & Contextual Demonstration
+  T3  Repetitive Practice & Feedback Loops
+  T4  Vocabulary Breadth & Functional Language
+  T5  AAC, Nonverbal & Multimodal Communication Support
+  T7a Crashes / Loading   T7b Navigation/UI
+  T7c Cross-Platform      T7d Data Persistence
+  T8  Content Appropriateness   T9  Age Calibration
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 00  n=69  neg=11(15%)  pos=53(76%)
+Apps: {'ABCKids': 39, 'SpeechBlubs': 25, 'AutiSpark': 5}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★5 SpeechBlubs | My daughter absolutely loves this game, I can't get her off it sometimes! Her dexterity has improved considerably, and so has her vocabulary! I absolutely recommend to other parents.
+  [2] ★5 ABCKids | I got this game for my little sister and I really like it. She is a little over 2 and it's really easy for her to understand, and play. The only problem is ads, but there's not that many. I recommend getting this game for your little one :)
+  [3] ★5 ABCKids | My 2year old baby got sorted when I downloaded this game as it can be played by all kids which ever age and skills. And makes English learning for kids easy as well thank you so much ABC kids
+  [4] ★5 ABCKids | This game is the best there is. Wonderful 🤩 It's great for children to know their letters either uppercase or lowercase letters. It really helped and I was amazed by the graphics, sound effects and effort the creator put in to creat this great game. I truly recommend this magnificent learning game!
+  [5] ★3 AutiSpark | The game is good but I give it three stars because of one important missing feature. Once the child enters a game, they should not be able to leave the game until they finish it. I have a kid that "plays" games by constantly entering and exiting games without doing anything useful.
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 01  n=95  neg=49(51%)  pos=27(28%)
+Apps: {'SpeechBlubs': 75, 'ABCKids': 10, 'Proloquo2Go': 8, 'AutiSpark': 2}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★3 AutiSpark | It's a good app however the subscription is expensive. Would love to use this for a long time but due to other expenses of my child, couldn't afford this.
+  [2] ★4 SpeechBlubs | My child was not interested in this app. Giving my 4 stars for good customer service. I received my refund in a timely manner by communicating through email. I really wanted my child to like this app, but she has a short attention span right now. Maybe later down the road we will try it again.
+  [3] ★3 SpeechBlubs | Looks promising and so I signed my son up for this. He is a year and half old and is struggling with words etc. Was really looking forward to trying this however when trying to sign up for the subscription the app completely stops functioning. Definitely became dissatisfied with it after trying mult
+  [4] ★4 SpeechBlubs | My son enjoyed this app, unfortunately I don't like him using gadgets all the time. I also had a problem with cancelling my subscription but they were kind enough to refund my money.
+  [5] ★2 SpeechBlubs | my kids did not seem at all interested in this app. I was using the free trial and tried to cancel my subscription before it takes money out of my account. I was able to cancel the subscription but I wont know if it was successfully cancelled until july 8th. hopefully it was. I can see this app bein
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 02  n=155  neg=9(5%)  pos=134(86%)
+Apps: {'SpeechBlubs': 77, 'ABCKids': 56, 'Proloquo2Go': 13, 'AutiSpark': 9}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★5 ABCKids | Great app for children. My two year old son is biggest fan of it. Thanks to the creator of it.
+  [2] ★5 SpeechBlubs | This app was great for my daughter as a fun way to help her learn to use more words (age 2). It was also a good way to entertain her when we were out and about and I needed her to stay still and focus on something.
+  [3] ★5 ABCKids | Superb app... My son has 1¾ years old .. He learned and enjoyed very well in this app... Really great.... Thank you so much.... it's very easy to learn for kids..... He learned tracing and phonics soooo much.... So happy....
+  [4] ★5 ABCKids | Amazing app which is so much helpfull to our little ones. Good for their cognitive development . My girl loves it so much. I like it.
+  [5] ★5 SpeechBlubs | Absolutely love this app! Recommend it for any one who's toddler is a year or older! My son has already learned so much in just a week! He's repeating words, and small sentences, he does the activities on there, and he's actually learning and having fun! It is so beneficial!
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 03  n=140  neg=94(67%)  pos=28(20%)
+Apps: {'SpeechBlubs': 97, 'Proloquo2Go': 16, 'ABCKids': 15, 'AutiSpark': 12}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★1 SpeechBlubs | This app keeps crashing and never works it just loading and loading, and nothing happens. Got the subscription to use with my boys as a supplemental help for them besides the weekly speech therapy, but it was a waste of money cause it rarely works. Also, everytime you open the app in a different tab
+  [2] ★1 SpeechBlubs | Tried to download this onto my son's tablet and it doesn't work anymore. Just goes to home screen everytime I tried to get it to work. Looks like alot of other parents are also complaining about this problem as well. Gonna cancel subscription for this app.
+  [3] ★1 SpeechBlubs | This app just keeps on glitching to the point of it not being usable at all. There's no response from your support team or emails, seriously how long until you fix this issue, it's been months and months already. All your reviews i read are negative reviews also. Take a look at what everyone is sayi
+  [4] ★1 SpeechBlubs | Doesn't work! My daughter loves the app but why does it steady say loading?I installed and installed the app, I restart my phone and it doesn't work. Before I purchased the year it was working just fine but now that I've purchased it doesn't work. Need a refund or something.
+  [5] ★1 SpeechBlubs | I'm subscribed to this but I cannot access the app. It only keeps on loading. I can access the other apps and have a good Internet connection but the app itself seems to be the problem. I have wasted my money on an app that doesn't work. I should have just used it to buy something for my son. So dis
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 04  n=67  neg=8(11%)  pos=54(80%)
+Apps: {'Proloquo2Go': 31, 'ABCKids': 23, 'SpeechBlubs': 12, 'AutiSpark': 1}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★5 ABCKids | easy to use, I love that it helps with multiple language skills that my child is needing to gain a better understanding of their letters and sounds!
+  [2] ★5 Proloquo2Go | My son has done spell-2-communicate for years. He is now good with his hand eye coordination and is loving using this app to communicate his wants and needs. The only thing I wish is that it had a board with letters in case what he wants to say isn’t pictured.
+  [3] ★5 ABCKids | My younger daughter loves it very much!!!!!!!! She trace the letter by herself for the very first time! Thanks to your app now my daughter able to do every letter and draw them by herself.
+  [4] ★5 ABCKids | Very much helpful for preschoolers to learn alphabets interactively. A great job RV app studios I request RV app studios to develop *cursive letter writing app* similar to this. I promise this will be equally helpful in improving knowledge of cursive letters in kids in a playfully manner. Please dev
+  [5] ★5 Proloquo2Go | I am an SLP at a high school. I use this app all the time with my students who use AAC. It is well laid-out, and I love that it’s easy to add or rearrange vocabulary.  You can hold down the icon to get grammatical endings such as plurals and past tense, so it’s great for modeling sentence structure 
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 05  n=126  neg=43(34%)  pos=72(57%)
+Apps: {'SpeechBlubs': 107, 'Proloquo2Go': 18, 'ABCKids': 1}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★5 SpeechBlubs | my daughter, 3 yrs old, has enjoyed this app so much and it is great seeing her speech improve! Love it! Definitely worth the money!
+  [2] ★5 SpeechBlubs | My toddler LOVES this app. She has a speech delay and when I first downloaded it, she was only saying a few words. 9 months later, I can promise you it's well worth the subscription. This little girl can count to 10, says please and thank you, knows her colors, and tells me when she's happy. This as
+  [3] ★1 SpeechBlubs | I have a 22 month old that is taking speech therapy due to his lack of communication and inability to say more than 2 words, i thought this app would have helped and since they dont allow trials i had to buy it....buyer beware, i dont believe this is for anyone under the age of 4 (due to the back an
+  [4] ★2 SpeechBlubs | It's just not for my toddler it doesn't really grab her attention. She gets bored with it. Too much personal information before playing the app. Wish I would have read the reviews before downloading it. Seems like most people don't like this app. There's not any real encouragement for the child to r
+  [5] ★5 SpeechBlubs | This app has been really helpful for my son’s speech development. We’ve seen real progress since he started using it, and the biggest bonus is that he actually loves it. The activities are engaging, fun, and motivating, so practicing speech never feels like a chore. It’s easy to use, well designed, 
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 06  n=61  neg=47(77%)  pos=6(9%)
+Apps: {'SpeechBlubs': 58, 'Proloquo2Go': 2, 'AutiSpark': 1}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★3 SpeechBlubs | This app is cute but not really what I was looking for. To everyone that is having trouble canceling the subscription, I guess there are two different ways to purchase the app and cancel. I tried to cancel through the website, and it said it couldn't find my account?? Weird, but if it does that to y
+  [2] ★1 SpeechBlubs | Unfortunately i read the reviews about cancelling the free trial after downloading the app. I am hoping i will get a quick response from the email i sent asking for the subscription to be cancelled. I downloaded on google play store and there is no subscription showing,similar to what alot of other 
+  [3] ★2 SpeechBlubs | I was having trouble with the app freezing, so I went to the Playstore to check reviews, noticed it's a common problem. Also read the many complaints about cancelling trials. I could not cancel from the Playstore as it does NOT show in subscriptions. I went to the website & cancelled there. **Be car
+  [4] ★2 SpeechBlubs | The app is ok but I had so so so much trouble unsubscribing. They charged me twice after I communicated via email that I no longer required there services. I got no help it's impossible to unsubscribe via app. Luckily I figured it out, So on Google Play next to the search bar click on the 3 bars and
+  [5] ★1 SpeechBlubs | Don't even try the free trial. It was a little difficult for my daughter still but cute app. When you try to cancel it, when I click "your membership", every device says "error loading content", very convenient. When I click on "contact support" nothing pops up. When I go to "contact support" on the
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 07  n=47  neg=2(4%)  pos=43(91%)
+Apps: {'Proloquo2Go': 47}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★5 Proloquo2Go | My son is 13 years old and non verbal. He has been using proloquo2go for several years now. He has gone from basic communication to using complete sentences independently at home AND in the community!!! DO NOT HESITATE IN PURCHASING THIS APP!!! This new update makes it easy to create different users
+  [2] ★5 Proloquo2Go | My niece has had Proloquo2Go since she was 5, heading in to kindergarten.  She is now 14, ready to start high school.  At 5 years old, this app helped her communicate her wants and spared all of us the frustration of playing 20 questions in order to figure out what she needed or wanted.  It has only
+  [3] ★5 Proloquo2Go | Proloquo2Go is just what kids and adults who talk with technology need and have needed for years---A low cost, 'hip' and cool speaking application on a smart phone----and you can see it outside! One of my clients downloaded it last week and is having a blast customizing it. All of her friends think 
+  [4] ★5 Proloquo2Go | Wonderful technology at a great price! We have been waiting years for this sort of technology on a mainstream, afforable device. Here is our answer! This is replacing a heavy, bulky device that cost thousands of dollars. My 18 year old daughter has CP with very limited speech. The old devices were h
+  [5] ★5 Proloquo2Go | Proloquo2 is my son’s voice. I am so grateful he has words through this app on his device! He can tell me how he is feeling, whether he wants to be by himself or have me near, he can order his own food, ask for a break or the bathroom, and unlike the PECs we used to use, we can add more words on the
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 08  n=98  neg=33(33%)  pos=46(46%)
+Apps: {'SpeechBlubs': 83, 'ABCKids': 11, 'AutiSpark': 2, 'Proloquo2Go': 2}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★2 SpeechBlubs | Literally just videos of kids making noises or saying words then saying, "can you try now?" It didn't inspire my daughter to talk at all. I dont think it's worth the price.
+  [2] ★5 SpeechBlubs | My son absolutely loves this! He has already learned so many new words as well as being able to pick the photo that goes along with said word. When he hears the notification go off he sits down for his 10 minute play time and laughs the whole time. So worth the subscription!
+  [3] ★5 SpeechBlubs | Genius . 😍 my 2 year old loves it . those beautiful smart babies has his attention . so far he is attempting the sounds he is hearing and anticipate the star popping games . those little teachers does giant jobs 😍 Thank you
+  [4] ★5 SpeechBlubs | Just started using it, seems like it keeps the kid's attention and encourages making specific noises.
+  [5] ★2 SpeechBlubs | My 3yo lost interest very quickly. Luckily I was able to do a free trial. And will be cancelling. I wish that the images would stay on the screen while the kids are saying the words. The image flashes up very quickly then goes to countdown then the kids saying the word. If you blink you miss it and 
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 09  n=77  neg=7(9%)  pos=67(87%)
+Apps: {'Proloquo2Go': 62, 'SpeechBlubs': 7, 'AutiSpark': 5, 'ABCKids': 3}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★5 Proloquo2Go | My son has Autism and is nonverbal and this app is how he communicates with us and his therapists! We used a Velcro pecs book but it’s hard to continuously make card with Velcro, so his bcba suggested looking into a device. We went with an iPad and bought this app for it, so the iPad is only used fo
+  [2] ★5 Proloquo2Go | My son is 11 years old and has Down syndrome and Autism. He is also a non verbal communicator. He has been utilizing this app on his mini I pad for a year now and his life has changed! He is able to communicate his wants and needs like a champ. Watching him navigate through his folders and labels is
+  [3] ★5 Proloquo2Go | Our non-verbal son has used a $8000 AAC device for several years now, and this app (on iPad) is every bit as useful.  
+
+Great job by the developers.  Please continue to develop this app as you are helping kids and families communicate!
+  [4] ★5 Proloquo2Go | My son has down syndrome and autism and uses the iPad with this app. He loves it and has promoted his speech.
+  [5] ★5 Proloquo2Go | My 10 yr old, nonverbal, Autistic daughter uses this app. It has become a part of our lives.. she never goes anywhere without her IPad now.
+
+────────────────────────────────────────────────────────────────────────
+CLUSTER 10  n=35  neg=13(37%)  pos=17(48%)
+Apps: {'ABCKids': 27, 'SpeechBlubs': 5, 'AutiSpark': 3}
+
+Provisional label: [FILL IN AFTER READING]
+Codebook match:    [T? or junk or new]
+Notes:             []
+
+Representative reviews (nearest centroid):
+  [1] ★4 ABCKids | Please add tamil language too in app.
+  [2] ★3 ABCKids | excellent App.But In Indian Languages Tamil is missing.. That's the only one reason I'm giving 3 stars
+  [3] ★4 ABCKids | I have been using the app for English and loved it. but recently I see the Indian languages setting and I am disappointed that Tamil is not an option. please add Tamil in Indian languages.
+  [4] ★1 ABCKids | stupid Why Don't add Tamil language
+  [5] ★5 ABCKids | The app is very good, and it would be even better if the Assamese language were added.
+

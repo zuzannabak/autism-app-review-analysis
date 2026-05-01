@@ -1,0 +1,35 @@
+# Core dependencies
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+scipy>=1.10.0
+
+# Deep learning
+torch>=2.0.0
+transformers>=4.30.0
+datasets>=2.14.0
+
+# Data handling
+openpyxl>=3.1.0  # For reading .xlsx files
+xlrd>=2.0.0      # Backup for older Excel formats
+
+# Utilities
+tqdm>=4.65.0
+joblib>=1.3.0
+
+# LLM APIs
+anthropic>=0.86.0
+
+# Optional - language detection (install separately if needed)
+# langdetect>=1.0.9
+
+# For better reproducibility
+# accelerate>=0.20.0  # Optional: faster training on GPU
+
+# Clustering & embeddings (Phase 1)
+sentence-transformers>=5.0.0
+umap-learn>=0.5.0
+matplotlib>=3.7.0
+
+# Language detection
+langdetect>=1.0.9

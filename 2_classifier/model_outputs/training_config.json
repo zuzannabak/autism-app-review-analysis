@@ -1,0 +1,8 @@
+{
+  "model_name": "distilbert-base-uncased",
+  "max_length": 128,
+  "batch_size": 16,
+  "learning_rate": 2e-05,
+  "num_epochs": 4,
+  "use_class_weights": true
+}

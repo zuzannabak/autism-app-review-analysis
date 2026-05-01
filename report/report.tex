@@ -1,0 +1,531 @@
+% ============================================================
+% LLM-Assisted Thematic Analysis of Gamified Apps for Autistic Children
+% Research Report — Zuzanna Bąk — April 2026
+% Format: two-column, ACM-like academic style
+% ============================================================
+
+\documentclass[10pt,twocolumn]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in,top=1in,bottom=1in,columnsep=0.25in]{geometry}
+\usepackage{times}           % Times New Roman — standard in CS papers
+\usepackage{microtype}       % Better justification
+\usepackage{graphicx}
+\usepackage{booktabs}        % Professional tables (\toprule etc.)
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{balance}         % Balance columns on last page
+\usepackage{abstract}        % Finer abstract control
+\usepackage{titlesec}        % Section heading control
+\usepackage{cite}
+\usepackage{amssymb}
+
+% ── Colour (one accent colour only, used in rules) ──────────
+\definecolor{accentblue}{RGB}{30,39,97}   % matches the presentation navy
+
+% ── Title styling ────────────────────────────────────────────
+\titleformat{\section}{\normalsize\bfseries\color{accentblue}}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.5em}{}
+
+\captionsetup{font=small, labelfont=bf}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+
+% ── Tighter lists ────────────────────────────────────────────
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=2pt, leftmargin=*}
+
+% ============================================================
+\begin{document}
+
+% ── Title block ─────────────────────────────────────────────
+\title{\textbf{LLM-Assisted Thematic Analysis of Gamified Apps\\for Autistic Children: A Hybrid Pipeline}}
+
+\author{
+  Zuzanna B\k{a}k\\
+  \small MS Computer Science\\
+  \small Department of Computer and Information Sciences\\
+  \small Temple University, Philadelphia, PA\\
+  \small \texttt{zuzanna.bak@temple.edu}
+}
+
+\date{}
+
+\makeatletter
+\def\@maketitle{%
+  \newpage
+  \begin{center}%
+    % Temple University logo line
+    {\large\scshape Temple University \par}
+    {\small Department of Computer and Information Sciences \par}
+    \vskip 0.4em
+    {\small\itshape Capstone Project Report --- Spring 2026 \par}
+    \vskip 0.3em
+    {\small CRN 51666 $\cdot$ Registered Administrative Capstone Project \par}
+    \vskip 1.2em
+    \rule{\linewidth}{0.4pt}
+    \vskip 0.6em
+    {\LARGE\bfseries\@title \par}
+    \vskip 0.6em
+    \rule{\linewidth}{0.4pt}
+    \vskip 1em
+    {\normalsize
+      \begin{tabular}{rl}
+        \textbf{Student:}  & Zuzanna B\k{a}k \\[2pt]
+        \textbf{Program:}  & MS Computer Science \\[2pt]
+        \textbf{Supervisor:} & Prof.\ Slobodan Vucetic \\[2pt]
+        \textbf{Position:} & Director, Center for Hybrid Intelligence (CHI) \\[2pt]
+                           & Professor, CIS --- Temple University \\[2pt]
+        \textbf{Contact:}  & \texttt{vucetic@temple.edu} $\cdot$ 314 SERC \\[2pt]
+        \textbf{Date:}     & April 2026 \\
+      \end{tabular}
+    }
+    \vskip 1em
+  \end{center}%
+  \par
+}
+\makeatother
+
+\maketitle
+
+% ── Abstract ────────────────────────────────────────────────
+\begin{abstract}
+App store reviews represent a large-scale, naturalistic source of design feedback from users of specialist applications, yet their application to populations with specific accessibility needs --- such as autistic children and their caregivers --- remains limited. This study presents and evaluates a hybrid pipeline for LLM-assisted thematic analysis of 970 informative reviews across four autism and speech development apps (SpeechBlubs, Proloquo2Go, ABCKids Tracing \& Phonics, and AutiSpark), collected from Google Play and the Apple App Store in early 2026. The pipeline combines a DistilBERT-based informativeness classifier trained with active learning, a manually developed 11-theme codebook with two-round inter-rater reliability assessment (macro-average $\kappa = 0.480$; pooled $\kappa = 0.517$), LLM-assisted inductive and deductive coding experiments, and embedding-based clustering for independent validation. The central methodological finding is a 91\% convergence rate between inductive LLM theme discovery (applied without the codebook) and the manually developed codebook --- confirming that the majority of design-relevant themes are robust enough to be independently recovered by a language model. The single exception, T8 (Content Appropriateness), was not identified inductively and requires clinical domain knowledge to recognise, establishing a principled boundary between automatable and non-automatable qualitative codes in this domain. Substantively, technical reliability failures collectively account for 43\% of coded content, T5 (AAC/Nonverbal Support) is the most frequently coded theme ($n = 233$; 24.0\% of reviews), and embedding clustering independently validated the codebook structure while identifying two themes not present in codebook v2.
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+
+\subsection{Motivation and Problem Statement}
+
+Autistic children represent a population with highly specific and heterogeneous design needs. Apps that support speech development, augmentative and alternative communication (AAC), literacy, and autism-specific skill-building have proliferated in consumer app stores over the past decade, yet the evidence base for their design quality is sparse. Published evaluations of such apps are typically conducted by clinical researchers using structured assessment frameworks~\cite{gallardo2022,mohamad2023}, which, while rigorous, are resource-intensive and necessarily limited in scope. Meanwhile, hundreds of thousands of caregivers, speech-language pathologists, and autistic individuals themselves leave detailed accounts of their experiences in app store reviews --- an underutilised source of naturalistic, large-scale design feedback.
+
+App store reviews have been established as a legitimate and informative data source for software engineering, user requirements elicitation, and HCI research~\cite{pagano2013,dabrowski2022}. However, their application to specialist populations --- particularly disabled children and their caregivers --- remains limited. Standard automated review mining pipelines, optimised for general consumer sentiment, are poorly equipped to surface the clinically relevant concerns raised by this population without domain-specific adaptation.
+
+\subsection{Research Question and Scope}
+
+This study asks: \textit{What design gaps in gamified speech, literacy, and AAC apps for autistic children can be identified through a hybrid LLM-assisted thematic analysis of app store reviews, and to what extent can LLM-assisted coding converge with manually developed expert coding?}
+
+The scope covers four commercially available applications: SpeechBlubs, Proloquo2Go, ABCKids Tracing \& Phonics, and AutiSpark, reviewed on Google Play and the Apple App Store in English, collected in January and February 2026.
+
+\subsection{Contributions}
+
+This study makes three contributions:
+\begin{enumerate}
+  \item A documented \textbf{hybrid pipeline} combining active-learning-based informativeness classification, manual codebook development with IRR assessment, LLM-assisted coding, and embedding-based validation clustering.
+  \item \textbf{Codebook v2} --- an 11-theme codebook grounded in 970 informative reviews, defining design-relevant themes at the level of mechanism rather than product attribute, with IRR-validated decision rules.
+  \item \textbf{Convergence evidence} --- a systematic comparison of inductive LLM theme discovery (no codebook shown) against the manually developed codebook, yielding a 91\% convergence rate.
+\end{enumerate}
+
+% ============================================================
+\section{Related Work}
+
+\subsection{Gamified Applications for Autistic Children}
+
+The intersection of gamification, autism, and educational technology has received sustained research attention. Honorato et al.~\cite{honorato2024} conducted a systematic literature review of gameful strategies in autism education. Jiménez-Muñoz et al.~\cite{jimenez2022} reviewed studies on video games for ASD treatment, finding evidence for improvements in social communication but noting heterogeneity in study quality. Silva et al.~\cite{silva2021} reviewed interventions using serious and entertainment games, documenting positive outcomes across cognitive and social domains.
+
+Gallardo-Montes et al.~\cite{gallardo2022} evaluated and classified autism apps by functional work area, identifying significant variation in quality. Rezayi et al.~\cite{rezayi2025} synthesised literature on digital games for cognitive enhancement in ASD. Garrison et al.~\cite{garrison2025} examined assistive technology challenges for autistic job seekers, demonstrating the value of examining technology use in the context of daily-life needs.
+
+\subsection{App Store Review Mining}
+
+Pagano and Maalej~\cite{pagano2013} conducted an early empirical study of user feedback in the App Store, characterising the types of information present in reviews and their utility for requirements engineering. Dąbrowski et al.~\cite{dabrowski2022} synthesised findings from 185 primary studies on app review analysis for software engineering. Ahmed et al.~\cite{ahmed2022} analysed over 205,000 reviews of mental health chatbot apps using a machine learning thematic analysis workflow. Oyebode et al.~\cite{oyebode2020} combined machine learning and thematic analysis to evaluate mental health apps based on user reviews.
+
+A systematic limitation of existing pipelines is their optimisation for general consumer sentiment. Identifying clinically or ethically sensitive design gaps requires a layer of domain expertise that automated pipelines do not incorporate --- a gap this study addresses.
+
+\subsection{LLM-Assisted Qualitative Analysis}
+
+Dunivin et al.~\cite{dunivin2024} demonstrated that GPT-4, prompted with chain-of-thought reasoning and structured codebooks, achieved substantial IRR ($\kappa \geq 0.60$) on 8 of 9 codes against a human-derived gold standard. Jain et al.~\cite{jain2026} proposed a multi-LLM ensemble framework combining Cohen's kappa and cosine similarity as dual reliability metrics, achieving $\kappa > 0.80$ across multiple models.
+
+A key methodological question is which categories of qualitative codes are amenable to LLM automation and which are not. The finding that T8 (Content Appropriateness) was not identified by inductive LLM prompting adds to emerging evidence that ethically specialised knowledge represents a systematic limitation of general-purpose LLM coding.
+
+\subsection{AAC and Speech App Design}
+
+Sennott and Bowker~\cite{sennott2009} examined Proloquo2Go against best practices in AAC for individuals with ASD. Collette et al.~\cite{collette2019} found that Proloquo2Go on the iPad reduced support requirements for autistic children in classroom settings, with performance comparable to PECS and SMARTBoard. Alzrayer et al.~\cite{alzrayer2017} demonstrated systematic instruction using Proloquo2Go was effective for teaching multistep requesting skills.
+
+Wendt et al.~\cite{wendt2019} developed autism-specific AAC applications using a participatory design approach, and Farzana et al.~\cite{farzana2021} reviewed multi-modal AAC strategies for verbally challenged children. Coelho et al.~\cite{coelho2025} reviewed usability evaluation strategies for AAC systems, identifying challenges in creating intuitive interfaces.
+
+% ============================================================
+\section{Methodology}
+
+\subsection{Data Collection}
+
+Review data were collected from two app stores in January and February 2026. SpeechBlubs, ABCKids, and AutiSpark were scraped from Google Play using the \texttt{google-play-scraper} Python library (v1.2.7), paginating through results with a 0.7-second delay between batches. Proloquo2Go was collected separately from the Apple App Store via a dedicated script. All four applications were selected to represent a range of use cases: SpeechBlubs (speech development via peer video modelling), Proloquo2Go (AAC), ABCKids (early literacy and phonics), and AutiSpark (autism-specific skill-building).
+
+Table~\ref{tab:corpus} presents the raw review counts and coding corpus composition by application.
+
+\begin{table}[h]
+\centering
+\caption{Raw review counts and coding corpus composition.}
+\label{tab:corpus}
+\small
+\begin{tabularx}{\columnwidth}{lXrr}
+\toprule
+\textbf{App} & \textbf{Store} & \textbf{Raw} & \textbf{Coding} \\
+\midrule
+SpeechBlubs   & Google Play & 2,328 & 546 \\
+ABCKids       & Google Play & 3,000 & 185 \\
+Proloquo2Go   & Apple Store & 362   & 199 \\
+AutiSpark     & Google Play & 194   & 40  \\
+\midrule
+\textbf{Total} & & \textbf{6,001} & \textbf{970} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Informativeness Classification}
+
+A DistilBERT-based binary classifier~\cite{sanh2019} was fine-tuned to distinguish informative from non-informative reviews, excluding short or generic entries (e.g., ``Great app!'') that contribute no design-relevant signal. Training employed an active learning (AL) loop: two full human-led rounds were completed (labelled set growing from 492 to 792 reviews; PR-AUC improving from 0.61 to 0.751), followed by one LLM-assisted round for the remaining uncertain cases. Applying the classifier at threshold $p \geq 0.5$ yielded 2,160 informative reviews. From this pool, a stratified sample of 970 reviews was drawn for manual thematic coding.
+
+Table~\ref{tab:sentiment} shows the star rating breakdown of the 970-review coding corpus.
+
+\begin{table}[h]
+\centering
+\caption{Coding corpus sentiment by application.}
+\label{tab:sentiment}
+\small
+\begin{tabularx}{\columnwidth}{lXXX}
+\toprule
+\textbf{App} & \textbf{Neg 1--2$\star$} & \textbf{Neu 3$\star$} & \textbf{Pos 4--5$\star$} \\
+\midrule
+SpeechBlubs   & 252 (46.2\%) & 77 (14.1\%)  & 217 (39.7\%) \\
+ABCKids       & 28 (15.1\%)  & 12 (6.5\%)   & 145 (78.4\%) \\
+Proloquo2Go   & 22 (11.1\%)  & 10 (5.0\%)   & 167 (83.9\%) \\
+AutiSpark     & 14 (35.0\%)  & 8 (20.0\%)   & 18 (45.0\%)  \\
+\midrule
+\textbf{Total} & \textbf{316 (32.6\%)} & \textbf{107 (11.0\%)} & \textbf{547 (56.4\%)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Codebook Development}
+
+Thematic coding followed a hybrid inductive-deductive approach. A draft codebook was developed inductively through close reading of a review subset, with themes emerging from recurring patterns. Full-corpus coding was conducted using Claude (Anthropic) in-session across five batches. Alternative LLM APIs (Gemini 2.0 Flash, Groq/Llama) were trialled but encountered rate limits; the Anthropic API required a paid key not available for this project. Codes and one-line justifications were output as structured JSON after each batch.
+
+Table~\ref{tab:codebook} presents the finalised codebook v2.
+
+\begin{table*}[t]
+\centering
+\caption{Codebook v2 --- theme definitions and signal examples.}
+\label{tab:codebook}
+\small
+\begin{tabularx}{\textwidth}{llXX}
+\toprule
+\textbf{Code} & \textbf{Theme} & \textbf{Definition} & \textbf{Example signal} \\
+\midrule
+T1  & Pronunciation \& Audio Quality       & Human actors or TTS produce inaccurate or unclear speech models & ``Gold is pronounced \textit{gode}'' \\
+T2  & Visual Representation                & Vocabulary introduced without sufficient or contextual imagery  & ``Image flashes up very quickly'' \\
+T3  & Repetitive Practice \& Feedback      & App advances without confirming child produced target output    & ``Progresses as if child said the word'' \\
+T4  & Vocabulary Breadth                   & Content library too narrow; missing functional words or non-English vocabulary & Tamil, Arabic, Urdu requests \\
+T5  & AAC / Nonverbal Support              & App excludes AAC or symbol communication; or AAC app has design gaps & ``Nonverbal son can't use it'' \\
+T7a & Crashes / Loading                    & App crashes, fails to load, or freezes                         & ``Takes 30 min to load'' \\
+T7b & Navigation / UI                      & Interface layout or button sizing creates friction for the target population & ``Back button too small'' \\
+T7c & Cross-Platform                       & App unavailable or non-functional on devices relevant to the population & ``Not on Amazon Kindle'' \\
+T7d & Data Persistence                     & User data or subscription state not retained across devices or reinstallation & ``Still billed after cancelling'' \\
+T8  & Content Appropriateness              & Clinically inappropriate content, misleading claims, or sensory risks & Flashing screens; seizure risk \\
+T9  & Age \& Ability Calibration           & App fails to adapt to the child's developmental stage          & ``Six-year-old is not a preschooler'' \\
+\bottomrule
+\multicolumn{4}{l}{\small T6 (AR Feature Accuracy) was dropped ($n=2$; $\kappa=0.000$). T10 (Motor Accommodation) was a candidate, rejected for insufficient evidence.}
+\end{tabularx}
+\end{table*}
+
+\subsection{Inter-Rater Reliability}
+
+IRR was assessed on a stratified 50-review sample using Cohen's kappa ($\kappa$) per theme, across two rounds. Round 1 identified disagreements; decision rules were refined; Round 2 applied codebook v2. Table~\ref{tab:irr} presents Round 2 kappa values. The macro-average $\kappa = 0.480$ and pooled $\kappa = 0.517$ indicate moderate overall agreement, consistent with the complexity of multi-label qualitative coding on a specialist corpus~\cite{landis1977}.
+
+\begin{table}[ht]
+\centering
+\caption{Cohen's $\kappa$ per theme --- Round 2 (codebook v2).}
+\label{tab:irr}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r l@{}}
+\toprule
+\textbf{Code} & \textbf{Theme} & \textbf{$\kappa$} & \textbf{Level} \\
+\midrule
+T2  & Visual Representation & 0.790 & Good \\
+T1  & Audio Quality         & 0.788 & Good \\
+T7a & Crashes               & 0.779 & Good \\
+T4  & Vocabulary Breadth    & 0.677 & Good \\
+T7b & Navigation / UI       & 0.669 & Good \\
+T7c & Cross-Platform        & 0.654 & Good \\
+T7d & Data Persistence      & 0.558 & Moderate \\
+T3  & Feedback Loops        & 0.291 & Poor \\
+T8  & Content Approp.       & 0.291 & Poor \\
+T5  & AAC / Nonverbal       & 0.189 & Poor \\
+T9  & Age Calibration       & 0.107 & Poor \\
+T6  & AR Accuracy           & 0.000 & Dropped \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Macro-average}} & 0.480 & \\
+\multicolumn{2}{@{}l}{\textit{Pooled}}        & 0.517 & \\
+\bottomrule
+\multicolumn{4}{@{}p{\columnwidth}@{}}{\footnotesize Thresholds: $\kappa \geq 0.65$ good; $0.40$--$0.64$ moderate; $< 0.40$ poor \cite{landis1977}.}
+\end{tabular}
+\end{table}
+
+\subsection{Embedding-Based Clustering}
+
+Each of the 970 reviews was encoded using the \texttt{all-MiniLM-L6-v2} sentence transformer~\cite{wang2020} (384-dimensional, L2-normalised), via the \texttt{sentence-transformers} library (v5.3.0). K-means clustering was run for $k = 7$--$13$; silhouette scoring identified $k = 11$ as the chosen solution (silhouette $= 0.0328$). Two-dimensional visualisation was produced using UMAP~\cite{mcinnes2018} (Figure~\ref{fig:umap}).
+
+\subsection{LLM-Assisted Theme Discovery}
+
+A stratified sample of 100 reviews was divided into two independent batches (Batch A: reviews 1--50; Batch B: reviews 51--100). \textbf{Prompt v1 (inductive)} applied the following prompt to each batch without showing the codebook:
+
+\begin{quote}
+\small\textit{``You are a qualitative researcher analysing app reviews for autism and speech development apps. Read the following 50 reviews carefully, one by one. Identify UP TO 12 recurring DESIGN-RELEVANT themes. Do NOT include generic sentiment. For each theme: ID $\cdot$ name (5 words max) $\cdot$ 1-sentence definition $\cdot$ example review numbers.''}
+\end{quote}
+
+\textbf{Prompt v2 (deductive)} provided the full codebook v2 to the model and requested code assignment per review. Table~\ref{tab:convergence} reports the convergence results.
+
+\begin{table*}[t]
+\centering
+\caption{Convergence between inductive LLM theme discovery and codebook v2. v1 = inductive prompt (no codebook shown); v2 = deductive prompt (codebook provided).}
+\label{tab:convergence}
+\small
+\begin{tabular}{l l c c l}
+\toprule
+\textbf{Code} & \textbf{Theme} & \textbf{v1 (inductive)} & \textbf{v2 (deductive)} & \textbf{Note} \\
+\midrule
+T1  & Pronunciation \& Audio Quality & \checkmark & \checkmark & --- \\
+T2  & Visual Representation            & \checkmark & \checkmark & --- \\
+T3  & Repetitive Practice \& Feedback  & \checkmark & \checkmark & --- \\
+T4  & Vocabulary Breadth               & \checkmark & \checkmark & --- \\
+T5  & AAC / Nonverbal Support          & \checkmark & \checkmark & --- \\
+T7a & Crashes / Loading                & \checkmark & \checkmark & --- \\
+T7b & Navigation / UI                  & \checkmark & \checkmark & --- \\
+T7c & Cross-Platform                   & \checkmark & \checkmark & --- \\
+T7d & Data Persistence                 & \checkmark & \checkmark & --- \\
+T8  & Content Appropriateness          & $\times$   & \checkmark & Requires clinical expertise \\
+T9  & Age \& Ability Calibration       & \checkmark & \checkmark & --- \\
+\midrule
+\multicolumn{2}{l}{\textbf{Convergence rate}} & \textbf{91\% (10/11)} & \textbf{100\% (11/11)} & \\
+\bottomrule
+\multicolumn{5}{@{}p{0.95\textwidth}@{}}{\footnotesize $\times$ = theme not independently identified by inductive prompt without codebook. T8 requires knowledge that eye contact prompting and similar content may be clinically harmful to autistic children --- a signal not legible from surface-level review text.}
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{umap_figure.png}
+\caption{UMAP 2D projection of the 970-review corpus. \textit{Left}: clusters coloured by k-means label ($k=11$). \textit{Right}: same projection coloured by application. The Proloquo2Go cluster (purple) is visibly separated from the SpeechBlubs mass (blue), consistent with the dominance of T5 in the Proloquo2Go corpus.}
+\label{fig:umap}
+\end{figure*}
+
+% ============================================================
+\section{Findings}
+
+\subsection{Corpus Overview}
+
+Table~\ref{tab:themefreq} presents theme frequency across the full coding corpus.
+
+\begin{table}[h]
+\centering
+\caption{Theme frequency across the full coding corpus ($n = 970$).}
+\label{tab:themefreq}
+\small
+\begin{tabular}{llrr}
+\toprule
+\textbf{Rank} & \textbf{Code} & \textbf{Instances} & \textbf{\% reviews} \\
+\midrule
+1 & T5  & 233 & 24.0\% \\
+2 & T7a & 165 & 17.0\% \\
+3 & T4  & 140 & 14.4\% \\
+4 & T7b & 118 & 12.2\% \\
+5 & T7d & 103 & 10.6\% \\
+6 & T3  & 73  & 7.5\%  \\
+7 & T8  & 70  & 7.2\%  \\
+8 & T9  & 62  & 6.4\%  \\
+9 & T7c & 51  & 5.3\%  \\
+\bottomrule
+\multicolumn{4}{l}{\small T1 and T2 aggregate counts not tabulated at full-corpus stage.}
+\end{tabular}
+\end{table}
+
+\subsection{Content and Speech Model Themes (T1, T2, T3)}
+
+\textbf{T1 (Pronunciation \& Audio Quality).} Reviews coded under T1 documented cases in which the speech model --- whether from a child actor, adult narrator, or TTS system --- was inaccurate or unclear. SpeechBlubs reviewers identified specific mispronunciations and reported that TTS voices sounded unnatural. A Proloquo2Go reviewer flagged an audio regression following a software update, reducing synthesised voice clarity for a user who depends on the app as their primary communication channel.
+
+\textbf{T2 (Visual Representation).} T2 captured image-word mismatches and timing failures. Reviewers described semantically unrelated images alongside target words (``after duck they show a train'') and an AR filter covering the child's mouth during speech exercises. A recurring complaint concerned image disappearance: \textit{``the image flashes up very quickly then goes to countdown.''} ABCKids post-letter animations were described as excessively long, disrupting the learning rhythm.
+
+\textbf{T3 (Repetitive Practice \& Feedback Loops).} The most direct articulation of this failure appeared across multiple SpeechBlubs reviews: \textit{``it progresses as if the child said the word when they didn't.''} ABCKids reviews were more mixed: the certificate and reward system was consistently praised, while a false-positive feedback error (celebrating incomplete letter tracing) was flagged as a T3 failure.
+
+\subsection{Language and AAC Themes (T4, T5)}
+
+\textbf{T4 (Vocabulary Breadth).} T4 was the third most frequently coded theme ($n = 140$; 14.4\%) and was strongly concentrated in the ABCKids corpus. Reviews repeatedly requested vocabulary the app did not provide --- most prominently, support for non-English scripts and languages, with Tamil, Arabic, Urdu, and Punjabi mentioned by name. The Tamil requests were sufficient to form a distinct embedding cluster (Section~\ref{sec:clustering}).
+
+\textbf{T5 (AAC / Nonverbal Support).} T5 was the most frequently coded theme ($n = 233$; 24.0\%) and was concentrated in the Proloquo2Go corpus. The Phase~1 embedding analysis identified three semantically distinct sub-voices within T5: (1) speech-language pathologists describing vocabulary programming and customisation; (2) caregivers describing daily use (``this is his voice''); and (3) long-term transformation narratives (``replaced a \$7,000 dedicated device''). Critical T5 reviews flagged the absence of Android availability, the absence of kiosk mode, and the catastrophic impact of software updates on nonverbal users' communication access.
+
+\subsection{Technical and Reliability Themes (T7a--T7d)}
+
+Technical reliability themes collectively accounted for 437 code instances --- 43\% of all coded content. T7d (Data Persistence) was the most consistently negative code: paid subscriptions became inactive, icon layouts were not persisted, and subscription cancellation interfaces were non-functional. T7a (Crashes) appeared across all four applications. T7b (Navigation/UI) concentrated in the Proloquo2Go corpus, with a software update introducing a scroll-select conflict for a nonverbal user dependent on the app for daily communication. T7c (Cross-Platform) was raised most frequently in the SpeechBlubs corpus, where absence from the Amazon Kindle ecosystem was described as discriminatory by caregivers who had purchased Kindle tablets specifically for a child with a speech delay.
+
+\subsection{Appropriateness and Calibration (T8, T9)}
+
+\textbf{T8 (Content Appropriateness).} Two sub-patterns emerged: misleading therapeutic claims (SpeechBlubs marketing creating false expectations for caregivers of children with speech delays), and clinical safety (flashing screen sequences posing a seizure risk for children with epilepsy). Both require domain-specific clinical knowledge to identify, as reviewers do not explicitly name these as design failures.
+
+\textbf{T9 (Age \& Ability Calibration).} Reviewers described content that remained static despite children demonstrating mastery, and one AutiSpark reviewer discovered unexpected cognitive capability in their three-year-old child with ASD --- an inverse calibration case where the app exceeded rather than fell short of expectations.
+
+\subsection{Cross-App Comparison}
+
+Table~\ref{tab:crossapp} summarises the dominant themes by application. SpeechBlubs was characterised by failures across content quality (T1, T2, T3), technical infrastructure (T7a, T7c, T7d), and content appropriateness (T8). Proloquo2Go's corpus was dominated by T5 and T7b, reflecting expert-user evaluation against clinical standards. ABCKids produced the cleanest corpus, with T3 (feedback) and T4 (language breadth) as primary themes. AutiSpark's small corpus ($n = 40$) was disproportionately shaped by T7a and T7d.
+
+\begin{table*}[t]
+\centering
+\caption{Dominant themes by application. P = primary; S = secondary; \mbox{---} = not materially present.
+SB = SpeechBlubs, P2G = Proloquo2Go, ABC = ABCKids, AS = AutiSpark.}
+\label{tab:crossapp}
+\small
+\begin{tabular}{l l cccc}
+\toprule
+\textbf{Code} & \textbf{Theme} & \textbf{SB} & \textbf{P2G} & \textbf{ABC} & \textbf{AS} \\
+\midrule
+T1  & Pronunciation \& Audio Quality  & P  & S  & --- & --- \\
+T2  & Visual Representation           & P  & ---& S   & --- \\
+T3  & Repetitive Practice \& Feedback & P  & ---& P   & --- \\
+T4  & Vocabulary Breadth              & ---& S  & P   & S   \\
+T5  & AAC / Nonverbal Support         & ---& P  & --- & --- \\
+T7a & Crashes / Loading               & P  & S  & S   & P   \\
+T7b & Navigation / UI                 & ---& P  & S   & S   \\
+T7c & Cross-Platform                  & P  & S  & S   & --- \\
+T7d & Data Persistence                & P  & S  & --- & P   \\
+T8  & Content Appropriateness         & P  & ---& --- & --- \\
+T9  & Age \& Ability Calibration      & S  & ---& --- & S   \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Embedding Clustering Results}
+\label{sec:clustering}
+
+Of the 11 clusters ($k=11$), seven were classified KEEP, two JUNK (C01: subscription complaints, $n=95$; C02: generic praise, $n=155$; together 250 reviews, 26\% of corpus), and two NEW. The Tamil language cluster (C10, $n=35$) was identified by the algorithm without instruction, comprising exclusively ABCKids reviews requesting Tamil script support --- independent computational validation of the T4 localisation sub-theme. The three T5 clusters (C04, C07, C09) reproduced the three-voice structure identified through manual reading. Cluster C06 ($n=61$, 77\% negative) identified a dark-pattern subscription UX pattern not in codebook v2, discussed in Section~\ref{sec:discussion}.
+
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Methodological Contribution}
+
+The 91\% convergence rate between inductive LLM theme discovery and the manually developed codebook is the central methodological finding. It demonstrates that the themes identified through six weeks of close reading are robust enough to be independently recovered by a language model --- a form of cross-modal triangulation with parallels to inter-rater agreement. The single failure case (T8) is structurally informative: content appropriateness in the context of autism apps is not legible from surface-level text. A reviewer praising a social story teaching eye contact is not signalling a problem; identifying that as a design gap requires knowing that eye contact prompting is contested in autism advocacy communities. This confirms a principled boundary: T8 requires a human expert layer and cannot be delegated to automated analysis.
+
+\textbf{Comparison with Amazon's approach.} Amazon's ``Customers say'' feature and its InsightNet pipeline~\cite{mukku2023} represent the closest commercial analogue. Both approaches apply LLMs to aggregate reviews into theme-level summaries. Three differences are structurally significant: (1) Amazon's goal is consumer decision-making; this study's goal is design research. (2) Amazon's topic tags operate at the product attribute level; this study's codebook operates at the design mechanism level. (3) Amazon has published no IRR or convergence analysis; this study's macro-average $\kappa = 0.480$ and 91\% convergence provide a measurable, replicable basis for assessing coding reliability.
+
+\subsection{Design Implications}
+
+\textbf{Speech model and content (T1--T3).} Exposure duration for vocabulary items should be user-adjustable. Speech apps must implement confirmation-gated progression: the child's attempt must be evaluated before content advances. False-positive feedback (celebrating incomplete performance) is a foundational pedagogical design failure.
+
+\textbf{Language and AAC (T4, T5).} Language localisation should be treated as an accessibility requirement, not an enhancement. For AAC apps, the three-voice structure within T5 indicates that designers must account for SLP, caregiver, and independent-user needs simultaneously. The absence of switch scanning access in Proloquo2Go is a significant accessibility gap for a product positioned as a comprehensive AAC solution.
+
+\textbf{Technical reliability (T7a--T7d).} For autistic children who depend on routine and predictability, unexpected technical failures carry psychological costs beyond ordinary user inconvenience. Subscription and account state must be device-agnostic and persist across reinstallation. Kiosk mode should be a standard feature for AAC apps.
+
+\textbf{Dark-pattern subscription UX.} Cluster C06 identified an interface that actively prevents users from exercising their right to cancel, consistent with the dark patterns literature~\cite{gray2018}. This pattern is proposed as a new code (T10: Subscription UX and Exit Design) for future codebook versions.
+
+\subsection{Limitations}
+
+The corpus is restricted to English-language reviews from Google Play and the Apple App Store, excluding non-app-store users and speakers of other languages. Full-corpus coding was conducted in-session rather than via a controlled API call, introducing potential session variability. The IRR used Claude as second coder rather than a human expert; the $\kappa$ values should be interpreted in that context. AutiSpark's coding corpus ($n = 40$) limits the reliability of app-specific findings for that application.
+
+\subsection{Future Work}
+
+Three directions follow from the findings: (1) scaling deductive LLM coding to the full 2,160-review informative corpus; (2) clinical validation of codebook v2 with speech-language pathologists and autism researchers; (3) extension to non-English review corpora, motivated by the Tamil cluster and the multilingual composition of the ABCKids user base.
+
+% ============================================================
+\section{Conclusion}
+
+This study demonstrates that a hybrid pipeline combining active learning, IRR-validated codebook development, LLM-assisted coding, and embedding clustering can produce reliable and externally validated thematic analysis of app store reviews from a specialist population. The 91\% convergence rate between inductive LLM discovery and the manually developed codebook confirms that LLM-assisted coding is a viable complement to manual thematic analysis, while the T8 failure establishes a principled boundary for when human clinical expertise remains irreplaceable.
+
+Substantively, the findings reveal a consistent pattern across four autism and speech development apps in which technical reliability failures constitute the dominant category of design complaint (43\% of coded content), with consequences that extend beyond ordinary user inconvenience for a population that depends on these tools for therapeutic or communicative continuity. The T5 three-voice structure and the independently discovered Tamil cluster are specific contributions that point toward the value of integrating unsupervised and supervised methods in qualitative review analysis. Future work should extend the pipeline to the full informative corpus and validate the codebook with domain experts.
+
+% ============================================================
+\balance  % balance columns on last page
+
+\bibliographystyle{plain}
+\begin{thebibliography}{99}
+
+\bibitem{honorato2024}
+N.~Honorato, A.~Soltiyeva, W.~Oliveira, S.~E.~Delabrida, J.~Hamari, and M.~Alimanova, ``Gameful strategies in the education of autistic children: A systematic literature review, scientometric analysis, and future research roadmap,'' \textit{Smart Learning Environments}, vol.~11, no.~1, p.~25, 2024.
+
+\bibitem{jimenez2022}
+L.~Jiménez-Muñoz, I.~Peñuelas-Calvo, P.~Calvo-Rivera \textit{et al.}, ``Video games for the treatment of Autism Spectrum Disorder: A systematic review,'' \textit{Journal of Autism and Developmental Disorders}, vol.~52, no.~1, pp.~169--188, 2022.
+
+\bibitem{silva2021}
+G.~M.~Silva, J.~J.~de~Souza~Souto, T.~P.~Fernandes, I.~Bolis, and N.~A.~Santos, ``Interventions with serious games and entertainment games in Autism Spectrum Disorder: A systematic review,'' \textit{Developmental Neuropsychology}, vol.~46, no.~7, pp.~463--485, 2021.
+
+\bibitem{gallardo2022}
+C.~del~P.~Gallardo-Montes, M.~J.~Caurcel~Cara, and A.~Rodríguez~Fuentes, ``Technologies in the education of children and teenagers with autism: Evaluation and classification of apps by work areas,'' \textit{Education and Information Technologies}, vol.~27, no.~3, pp.~4087--4115, 2022.
+
+\bibitem{mohamad2023}
+N.~F.~N.~Mohamad~Daud, M.~H.~L.~Abdullah, and M.~H.~Zakaria, ``Serious game design principles for children with autism to facilitate the development of emotion regulation,'' \textit{International Journal of Advanced Computer Science and Applications}, vol.~14, no.~5, 2023.
+
+\bibitem{rezayi2025}
+S.~Rezayi, L.~Shahmoradi, and M.~Tehrani-Doost, ``Systematic review and thematic analysis of digital games for cognitive enhancement in children with Autism Spectrum Disorder,'' \textit{Cognitive Computation}, vol.~17, no.~1, p.~60, 2025.
+
+\bibitem{garrison2025}
+E.~Garrison, S.~MacNeil, D.~A.~Hantula, M.~West, E.~Dragut, M.~Tincani, and S.~Vucetic, ``Exploring the challenges and assistive technology for autistic job seekers across employment pathways,'' \textit{Research in Developmental Disabilities}, vol.~167, p.~105155, 2025.
+
+\bibitem{pagano2013}
+D.~Pagano and W.~Maalej, ``User feedback in the appstore: An empirical study,'' in \textit{Proc.\ 21st IEEE International Requirements Engineering Conference (RE)}, Rio de Janeiro, Brazil, 2013, pp.~125--134.
+
+\bibitem{dabrowski2022}
+J.~Dąbrowski, E.~Letier, A.~Perini, A.~Susi, and P.~Tonella, ``Analysing app reviews for software engineering: A systematic literature review,'' \textit{Empirical Software Engineering}, vol.~27, no.~2, p.~43, 2022.
+
+\bibitem{ahmed2022}
+A.~Ahmed, S.~Aziz, M.~Khalifa, U.~Shah, A.~Hassan, A.~Abd-Alrazaq, and M.~Househ, ``Thematic analysis on user reviews for depression and anxiety chatbot apps: Machine learning approach,'' \textit{JMIR Formative Research}, vol.~6, no.~3, p.~e27654, 2022.
+
+\bibitem{oyebode2020}
+O.~Oyebode, F.~Alqahtani, and R.~Orji, ``Using machine learning and thematic analysis methods to evaluate mental health apps based on user reviews,'' \textit{IEEE Access}, vol.~8, pp.~111141--111158, 2020.
+
+\bibitem{dunivin2024}
+Z.~O.~Dunivin, H.~Yan, N.~Ince, and F.~Shen, ``Scalable qualitative coding with LLMs: Chain-of-thought reasoning matches human performance in some hermeneutic tasks,'' arXiv:2401.15170, 2024.
+
+\bibitem{jain2026}
+N.~Jain, H.~Suh, S.~Adeyinka, A.~Allsop, and L.~Roseman, ``Multi-LLM thematic analysis with dual reliability metrics,'' arXiv:2512.20352, 2026.
+
+\bibitem{sennott2009}
+S.~Sennott and A.~Bowker, ``Autism, AAC, and Proloquo2Go,'' \textit{Perspectives on Augmentative and Alternative Communication}, vol.~18, no.~4, pp.~137--145, 2009.
+
+\bibitem{collette2019}
+D.~Collette, A.~Brix, P.~Brennan, N.~DeRoma, and B.~C.~Muir, ``Proloquo2Go enhances classroom performance in children with autism spectrum disorder,'' \textit{OTJR: Occupation, Participation and Health}, vol.~39, no.~3, pp.~143--150, 2019.
+
+\bibitem{alzrayer2017}
+N.~M.~Alzrayer, D.~R.~Banda, and R.~Koul, ``Teaching children with autism spectrum disorder and other developmental disabilities to perform multistep requesting using an iPad,'' \textit{Augmentative and Alternative Communication}, vol.~33, no.~2, pp.~65--76, 2017.
+
+\bibitem{wendt2019}
+O.~Wendt, G.~Bishop, and A.~Thakar, ``Design and evaluation of mobile applications for AAC in minimally-verbal learners with severe autism,'' in \textit{Proc.\ HCI International}, Springer, 2019, pp.~391--400.
+
+\bibitem{farzana2021}
+W.~Farzana, F.~Sarker, T.~Chau, and K.~A.~Mamun, ``Technological evolvement in AAC modalities to foster communications of verbally challenged ASD children,'' \textit{IEEE Access}, vol.~9, pp.~130556--130575, 2021.
+
+\bibitem{coelho2025}
+R.~Coelho, M.~Belarmino, F.~Rodrigues, D.~dos Santos, L.~de Souza, R.~Fidalgo, and J.~Pereira, ``User experience in AAC systems: A literature review,'' in \textit{ICERI2025 Proceedings}, Seville, Spain, pp.~3553--3559, 2025.
+
+\bibitem{dimascio2018}
+T.~Di~Mascio, L.~Tarantino, L.~Cirelli, and S.~Peretti, ``Designing a personalizable ASD-oriented AAC tool,'' in \textit{Methodologies and Intelligent Systems for Technology Enhanced Learning}, Springer, 2018, pp.~137--145.
+
+\bibitem{sanh2019}
+V.~Sanh, L.~Debut, J.~Chaumond, and T.~Wolf, ``DistilBERT, a distilled version of BERT: Smaller, faster, cheaper and lighter,'' arXiv:1910.01108, 2019.
+
+\bibitem{mcinnes2018}
+L.~McInnes, J.~Healy, and J.~Melville, ``UMAP: Uniform manifold approximation and projection,'' \textit{Journal of Open Source Software}, vol.~3, no.~29, p.~861, 2018.
+
+\bibitem{wang2020}
+L.~Wang \textit{et al.}, ``SBERT: Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' arXiv:1908.10084, 2019.
+
+\bibitem{landis1977}
+J.~R.~Landis and G.~G.~Koch, ``The measurement of observer agreement for categorical data,'' \textit{Biometrics}, vol.~33, no.~1, pp.~159--174, 1977.
+
+\bibitem{gray2018}
+C.~M.~Gray, Y.~Kou, B.~Battles, J.~Hoggatt, and A.~L.~Toombs, ``The dark (patterns) side of UX design,'' in \textit{Proc.\ CHI 2018}, ACM, 2018, pp.~1--14.
+
+\bibitem{mukku2023}
+S.~Mukku, S.~Soni, S.~Aggarwal \textit{et al.}, ``InsightNet: Structured insight mining from customer feedback,'' in \textit{Proc.\ EMNLP 2023}, 2023.
+
+\end{thebibliography}
+
+\end{document}
